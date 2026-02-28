@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bookings Dashboard – PMSS</title>
+  <!-- CSS & Theme -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../stylesheet.css">
+  <style>
+    .pill { padding:.15rem .5rem; border:1px solid var(--border); border-radius:999px; font-size:.8rem; color:var(--muted); }
+    .table-responsive { border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .sticky-head th { position:sticky; top:0; background: var(--bg-elev); z-index:2; }
+    .faded { opacity:.6 }
+
+    /* Shared stat cards */
+    .stat-card {
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20,29,56,.75), rgba(14,20,41,.75));
+      border-radius:14px; padding:16px 18px; cursor:pointer; user-select:none;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+      height: 100%;
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color:#2a3f7a; box-shadow: 0 10px 20px rgba(0,0,0,.35); }
+    .stat-title { color: var(--muted); font-size:.9rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .stat-value { color: var(--text); font-size: clamp(20px, 3.2vw, 34px); font-weight:700; margin:2px 0 0; }
+    .active-filter { outline:2px solid var(--brand); }
+
+    /* Date cards palette */
+    .stat-date-today      { border-color:#6ea8fe55; }
+    .stat-date-yesterday  { border-color:#9d7dff55; }
+    .stat-date-week       { border-color:#7adfb655; }
+    .stat-date-month      { border-color:#ffd77a55; }
+    .stat-date-custom     { border-color:#ff9b7a55; }
+
+    /* Category cards palette */
+    .stat-all          { border-color:#3551b5; }
+    .stat-construction { border-color:#6b8cff55; }
+    .stat-ac           { border-color:#6ea8fe55; }
+    .stat-cab          { border-color:#7adfb655; }
+    .stat-electrical   { border-color:#ffd77a55; }
+    .stat-sand         { border-color:#ff9b7a55; }
+
+    /* Custom range row */
+    #customRangeRow { display:none; }
+  </style>
+</head>
+<body>
+  
+  <!-- Auth guard: show dashboard ONLY after login -->
+  <script>
+    const __loggedIn = sessionStorage.getItem('pmss_admin') === 'true'
+                    || localStorage.getItem('pmss_admin_remember') === 'true';
+    if (!__loggedIn) {
+      const next = 'bookings_dashboard.html';
+      window.location.replace(`./admin_login.html?next=${encodeURIComponent(next)}`);
+    }
+  </script>
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg py-2 border-bottom fixed-top">
+    <div class="container container-narrow">
+      <a class="navbar-brand fw-semibold" href="../index.html">Professional Multi-Service Solution</a>
+    </div>
+  </nav>
+  <div style="height:70px"></div>
+
+  <!-- Header -->
+  <section class="section pt-4">
+    <div class="container container-narrow">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+        <div>
+          <h1 class="section-title m-0">Bookings Dashboard</h1>
+          <p class="section-sub m-0">Category‑wise summary with date‑range filters. Login required.</p>
+        </div>
+        <div class="pill">Admin Email: pmssolutions26@gmail.com</div>
+        <!-- Add near the existing controls -->
+<button id="btnLogout" class="btn btn-outline-light btn-sm">Logout</button>
+      </div>
+      
+
+      <!-- Row 1: DATE FILTER CARDS (gradient, card style) -->
+      <div class="row g-3 mb-2">
+        <div class="col-6 col-sm-4 col-lg">
+          <div id="cardDateToday" class="stat-card stat-date-today">
+            <p class="stat-title m-0">Today</p>
+            <p id="countDateToday" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-lg">
+          <div id="cardDateYesterday" class="stat-card stat-date-yesterday">
+            <p class="stat-title m-0">Yesterday</p>
+            <p id="countDateYesterday" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-lg">
+          <div id="cardDate7" class="stat-card stat-date-week">
+            <p class="stat-title m-0">Last 7 Days</p>
+            <p id="countDate7" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-lg">
+          <div id="cardDateMonth" class="stat-card stat-date-month">
+            <p class="stat-title m-0">This Month</p>
+            <p id="countDateMonth" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-4 col-lg">
+          <div id="cardDateCustom" class="stat-card stat-date-custom">
+            <p class="stat-title m-0">Custom Range</p>
+            <p id="countDateCustom" class="stat-value">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom range inputs (visible only when Custom selected) -->
+      <div id="customRangeRow" class="row g-3 mb-4">
+        <div class="col-12 col-md-4 col-lg-3">
+          <label class="form-label">From</label>
+          <input id="customFrom" type="date" class="form-control">
+        </div>
+        <div class="col-12 col-md-4 col-lg-3">
+          <label class="form-label">To</label>
+          <input id="customTo" type="date" class="form-control">
+        </div>
+        <div class="col-12 col-md-4 col-lg-3 d-flex align-items-end">
+          <button id="btnApplyCustom" class="btn btn-brand w-100">Apply Range</button>
+        </div>
+      </div>
+
+      <!-- Row 2: CATEGORY CARDS -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+          <div id="cardAll" class="stat-card stat-all">
+            <p class="stat-title m-0">Overall</p>
+            <p id="countAll" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+          <div id="cardConstruction" class="stat-card stat-construction">
+            <p class="stat-title m-0">Construction</p>
+            <p id="countConstruction" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+          <div id="cardAC" class="stat-card stat-ac">
+            <p class="stat-title m-0">AC Service</p>
+            <p id="countAC" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+          <div id="cardCab" class="stat-card stat-cab">
+            <p class="stat-title m-0">Cab Service</p>
+            <p id="countCab" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+          <div id="cardElectrical" class="stat-card stat-electrical">
+            <p class="stat-title m-0">Electrical Works</p>
+            <p id="countElectrical" class="stat-value">0</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+          <div id="cardSand" class="stat-card stat-sand">
+            <p class="stat-title m-0">Sand Supply</p>
+            <p id="countSand" class="stat-value">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter -->
+      <div class="card Painting_Cards p-3 mb-3">
+        <div class="row g-3">
+          <div class="col-sm-3">
+            <label class="form-label">Category</label>
+            <select id="catFilter" class="form-select">
+              <option value="">All</option>
+              <option value="Construction">Construction</option>
+              <option value="AC Service">AC Service</option>
+              <option value="Cab Service">Cab Service</option>
+              <option value="Electrical Works">Electrical Works</option>
+              <option value="Sand Supply">Sand Supply</option>
+            </select>
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label">Search</label>
+            <input id="q" type="text" class="form-control" placeholder="name, phone, email, service, pickup...">
+          </div>
+          <div class="col-sm-5 d-flex align-items-end justify-content-end gap-2">
+            <button id="btnRefresh" class="btn btn-brand">Refresh</button>
+            <button id="btnExport" class="btn btn-outline-light">Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-dark table-hover table-striped m-0">
+          <thead class="sticky-head">
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Pickup</th>
+              <th>Drop</th>
+              <th>City</th>
+              <th>Address</th>
+              <th>Preferred</th>
+              <th>Service</th>
+              <th>Details</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="rows"><tr><td colspan="13" class="text-center faded p-4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data & Logic -->
+  <script>
+    // >>>> REPLACE with your deployed Apps Script Web App URL
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxM0iL18ADUfexgj80lXPQwULvQ1PGMe9MXVRtffunwBiSyOLfe_ulm6sENUBHBnjZ6pQ/exec';
+
+    // Elements
+    const rowsEl = document.getElementById('rows');
+    const qEl    = document.getElementById('q');
+    const catEl  = document.getElementById('catFilter');
+
+    // Category summary elements
+    const countAllEl = document.getElementById('countAll');
+    const countConstructionEl = document.getElementById('countConstruction');
+    const countACEl = document.getElementById('countAC');
+    const countCabEl = document.getElementById('countCab');
+    const countElectricalEl = document.getElementById('countElectrical');
+    const countSandEl = document.getElementById('countSand');
+
+    const cardAll = document.getElementById('cardAll');
+    const cardConstruction = document.getElementById('cardConstruction');
+    const cardAC = document.getElementById('cardAC');
+    const cardCab = document.getElementById('cardCab');
+    const cardElectrical = document.getElementById('cardElectrical');
+    const cardSand = document.getElementById('cardSand');
+
+    // Date cards & counts
+    const cardDateToday = document.getElementById('cardDateToday');
+    const cardDateYesterday = document.getElementById('cardDateYesterday');
+    const cardDate7 = document.getElementById('cardDate7');
+    const cardDateMonth = document.getElementById('cardDateMonth');
+    const cardDateCustom = document.getElementById('cardDateCustom');
+
+    const countDateToday = document.getElementById('countDateToday');
+    const countDateYesterday = document.getElementById('countDateYesterday');
+    const countDate7 = document.getElementById('countDate7');
+    const countDateMonth = document.getElementById('countDateMonth');
+    const countDateCustom = document.getElementById('countDateCustom');
+
+    const customRow = document.getElementById('customRangeRow');
+    const customFrom = document.getElementById('customFrom');
+    const customTo   = document.getElementById('customTo');
+    const btnApplyCustom = document.getElementById('btnApplyCustom');
+
+    let allData = [];
+    let dateMode = 'today';      // 'today' | 'yesterday' | 'last7' | 'month' | 'custom'
+    let customRange = { from:null, to:null };
+
+    // ---------- Helpers ----------
+    function getCategory(r) {
+      if (r.category) return r.category;
+      const s = (r.service || '').toLowerCase();
+      if (s.startsWith('construction'))      return 'Construction';
+      if (s.startsWith('ac service'))        return 'AC Service';
+      if (s.startsWith('cab service'))       return 'Cab Service';
+      if (s.startsWith('electrical works'))  return 'Electrical Works';
+      if (s.startsWith('sand supply'))       return 'Sand Supply';
+      return '';
+    }
+
+    function startOfDay(d)  { const x = new Date(d); x.setHours(0,0,0,0); return x; }
+    function endOfDay(d)    { const x = new Date(d); x.setHours(23,59,59,999); return x; }
+    function startOfMonth(d){ const x = new Date(d.getFullYear(), d.getMonth(), 1); x.setHours(0,0,0,0); return x; }
+    function endOfMonth(d)  { const x = new Date(d.getFullYear(), d.getMonth()+1, 0); x.setHours(23,59,59,999); return x; }
+
+    function deriveRange(mode) {
+      const now = new Date();
+      if (mode === 'today')     return { from: startOfDay(now),  to: endOfDay(now) };
+      if (mode === 'yesterday') { const y = new Date(now); y.setDate(now.getDate()-1); return { from: startOfDay(y), to: endOfDay(y) }; }
+      if (mode === 'last7')     { const s = new Date(now); s.setDate(now.getDate()-6); return { from: startOfDay(s),  to: endOfDay(now) }; }
+      if (mode === 'month')     { return { from: startOfMonth(now), to: endOfDay(now) }; }
+      if (mode === 'custom')    { return { from: customRange.from, to: customRange.to }; }
+      return { from:null, to:null };
+    }
+
+    function inDateRange(ts, from, to) {
+      if (!ts) return false;
+      const d = new Date(ts);
+      if (isNaN(d)) return false;
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      return true;
+    }
+
+    // ---------- Load & compute ----------
+    async function load() {
+      rowsEl.innerHTML = `<tr><td colspan="13" class="text-center faded p-4">Loading...</td></tr>`;
+      try {
+        if (!ENDPOINT.startsWith('http')) throw new Error('Endpoint not set');
+        const res = await fetch(ENDPOINT + '?list=1', { method: 'GET' });
+        const data = await res.json();
+        allData = Array.isArray(data) ? data : (data.rows || []);
+        // Precompute date card totals on full data (for display on the 1st row)
+        updateDateCardCounts();
+        render();
+      } catch (e) {
+        allData = [];
+        updateDateCardCounts();
+        rowsEl.innerHTML = `<tr><td colspan="13" class="text-center text-warning p-4">Cannot load bookings. Set ENDPOINT in page source.</td></tr>`;
+        console.error(e);
+      }
+    }
+
+    function updateDateCardCounts() {
+      // independent of current dateMode – shows totals for each range on full data
+      const todayRange = deriveRange('today');
+      const yestRange  = deriveRange('yesterday');
+      const weekRange  = deriveRange('last7');
+      const monthRange = deriveRange('month');
+
+      const countFor = (r) => (r || []).length;
+
+      const filterByRange = (range) =>
+        allData.filter(x => inDateRange(x.timestamp, range.from, range.to));
+
+      countDateToday.textContent    = countFor(filterByRange(todayRange));
+      countDateYesterday.textContent= countFor(filterByRange(yestRange));
+      countDate7.textContent        = countFor(filterByRange(weekRange));
+      countDateMonth.textContent    = countFor(filterByRange(monthRange));
+
+      // Custom shows "—" until user applies a custom range
+      if (dateMode !== 'custom' || !customRange.from || !customRange.to) {
+        countDateCustom.textContent = '—';
+      }
+    }
+
+    function getFilteredByDate() {
+      const range = deriveRange(dateMode);
+      const { from, to } = range;
+      return allData.filter(x => inDateRange(x.timestamp, from, to));
+    }
+
+    function updateSummaryBoxes(dataset) {
+      const counts = {
+        "Construction": 0,
+        "AC Service": 0,
+        "Cab Service": 0,
+        "Electrical Works": 0,
+        "Sand Supply": 0
+      };
+      dataset.forEach(r => { const c = getCategory(r); if (counts.hasOwnProperty(c)) counts[c]++; });
+
+      countAllEl.textContent         = dataset.length;
+      countConstructionEl.textContent= counts["Construction"];
+      countACEl.textContent          = counts["AC Service"];
+      countCabEl.textContent         = counts["Cab Service"];
+      countElectricalEl.textContent  = counts["Electrical Works"];
+      countSandEl.textContent        = counts["Sand Supply"];
+    }
+
+    function render() {
+      // Start with date‑filtered subset
+      let data = getFilteredByDate();
+
+      // If custom mode with valid range, update the custom card count now
+      if (dateMode === 'custom' && customRange.from && customRange.to) {
+        countDateCustom.textContent = data.length;
+      }
+
+      // Category dropdown filter
+      const chosenCat = catEl.value;
+      if (chosenCat) data = data.filter(r => getCategory(r) === chosenCat);
+
+      // Search filter
+      const q = (qEl.value || '').trim().toLowerCase();
+      if (q) {
+        data = data.filter(r => {
+          const text = Object.values(r).join(' ').toLowerCase();
+          return text.includes(q);
+        });
+      }
+
+      // Update category summary boxes (based on current dateMode + filters)
+      updateSummaryBoxes(data);
+
+      // Render table
+      if (!data.length) {
+        rowsEl.innerHTML = `<tr><td colspan="13" class="text-center faded p-4">No rows match.</td></tr>`;
+      } else {
+        rowsEl.innerHTML = data.map(r => {
+          const pref = `${r.date || ''}${r.time ? (' ' + r.time) : ''}`;
+          const srcLink = r.source_url ? `<a href="${r.source_url}" target="_blank">page</a>` : '-';
+          return `
+            <tr>
+              <td>${r.timestamp || ''}</td>
+              <td>${getCategory(r)}</td>
+              <td>${r.name || ''}</td>
+              <td>${r.phone || ''}</td>
+              <td>${r.email || ''}</td>
+              <td>${r.pickup_location || ''}</td>
+              <td>${r.drop_location || ''}</td>
+              <td>${r.city || ''}</td>
+              <td>${r.address || ''}</td>
+              <td>${pref}</td>
+              <td>${r.service || ''}</td>
+              <td>${r.details || ''}</td>
+              <td>${srcLink}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      // Highlight active date card
+      [cardDateToday, cardDateYesterday, cardDate7, cardDateMonth, cardDateCustom]
+        .forEach(c => c.classList.remove('active-filter'));
+      if (dateMode === 'today') cardDateToday.classList.add('active-filter');
+      if (dateMode === 'yesterday') cardDateYesterday.classList.add('active-filter');
+      if (dateMode === 'last7') cardDate7.classList.add('active-filter');
+      if (dateMode === 'month') cardDateMonth.classList.add('active-filter');
+      if (dateMode === 'custom') cardDateCustom.classList.add('active-filter');
+
+      // Highlight active category card
+      [cardAll, cardConstruction, cardAC, cardCab, cardElectrical, cardSand]
+        .forEach(el => el.classList.remove('active-filter'));
+      switch (chosenCat) {
+        case 'Construction': cardConstruction.classList.add('active-filter'); break;
+        case 'AC Service':   cardAC.classList.add('active-filter'); break;
+        case 'Cab Service':  cardCab.classList.add('active-filter'); break;
+        case 'Electrical Works': cardElectrical.classList.add('active-filter'); break;
+        case 'Sand Supply':  cardSand.classList.add('active-filter'); break;
+        default: cardAll.classList.add('active-filter'); break;
+      }
+    }
+
+    // ---------- Card click handlers ----------
+    function setDateMode(mode) {
+      dateMode = mode;
+      // Show/hide custom range row
+      customRow.style.display = (mode === 'custom') ? 'flex' : 'none';
+      // If switching away from custom, clear pending count display
+      if (mode !== 'custom') countDateCustom.textContent = '—';
+      render();
+      document.querySelector('.table-responsive')?.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    cardDateToday.addEventListener('click',    () => setDateMode('today'));
+    cardDateYesterday.addEventListener('click',()=> setDateMode('yesterday'));
+    cardDate7.addEventListener('click',        () => setDateMode('last7'));
+    cardDateMonth.addEventListener('click',    () => setDateMode('month'));
+    cardDateCustom.addEventListener('click',   () => setDateMode('custom'));
+
+    // Apply custom range
+    btnApplyCustom.addEventListener('click', () => {
+      const f = customFrom.value ? new Date(customFrom.value) : null;
+      const t = customTo.value ? new Date(customTo.value) : null;
+      if (!f || !t) { alert('Please select both From and To dates.'); return; }
+      // Normalize to full day boundaries
+      f.setHours(0,0,0,0);
+      t.setHours(23,59,59,999);
+      customRange = { from: f, to: t };
+      dateMode = 'custom';
+      render();
+    });
+
+    // Category card click handlers → set dropdown, re-render
+    function setCatAndRender(cat) { catEl.value = cat || ''; render(); document.querySelector('.table-responsive')?.scrollIntoView({ behavior:'smooth' }); }
+    cardAll.addEventListener('click',          () => setCatAndRender(''));
+    cardConstruction.addEventListener('click', () => setCatAndRender('Construction'));
+    cardAC.addEventListener('click',           () => setCatAndRender('AC Service'));
+    cardCab.addEventListener('click',          () => setCatAndRender('Cab Service'));
+    cardElectrical.addEventListener('click',   () => setCatAndRender('Electrical Works'));
+    cardSand.addEventListener('click',         () => setCatAndRender('Sand Supply'));
+
+    // Other controls
+    document.getElementById('btnRefresh').addEventListener('click', load);
+    document.getElementById('btnExport').addEventListener('click', () => {
+      // Export CURRENT filtered rows
+      let data = getFilteredByDate();
+      const chosenCat = catEl.value;
+      if (chosenCat) data = data.filter(r => getCategory(r) === chosenCat);
+      const q = (qEl.value || '').trim().toLowerCase();
+      if (q) data = data.filter(r => (Object.values(r).join(' ').toLowerCase()).includes(q));
+      if (!data.length) { alert('No rows to export for current filters.'); return; }
+
+      const headers = Object.keys(data[0]);
+      const esc = v => '"' + String(v).replaceAll('"','""') + '"';
+      const lines = [headers.join(',')].concat(data.map(r => headers.map(h => esc(r[h]||'')).join(',')));
+      const csv = lines.join('\n');
+      const blob = new Blob([csv], {type: 'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'bookings_filtered.csv'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    qEl.addEventListener('input', render);
+    catEl.addEventListener('change', render);
+
+    // Default mode: TODAY (auto-updates every new day when reloaded)
+    (function init() {
+      setDateMode('today');
+      load();
+    })();
+  </script>
+  <script>
+  const btnLogout = document.getElementById('btnLogout');
+  if (btnLogout) {
+    btnLogout.addEventListener('click', () => {
+      sessionStorage.removeItem('pmss_admin');
+      localStorage.removeItem('pmss_admin_remember');
+      window.location.href = './admin_login.html';
+    });
+  }
+</script>
+``
+
+  <!-- (Optional) Your Logout modal + sound can remain below if you added it earlier -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

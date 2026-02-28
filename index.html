@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Professional Multi-Service Solution</title>
+
+  <!-- Fonts & CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="stylesheet.css" type="text/css" />
+  <style>
+    /* Fall-back to ensure dark bg even if CSS cache is stale */
+    body{background:#0b0f19;color:#e8eef7}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg py-2 border-bottom fixed-top">
+    <div class="container container-narrow">
+      <a class="navbar-brand fw-semibold" href="./index.html">Professional Multi-Service Solution</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-3">
+
+          <li class="nav-item">
+            <a class="nav-link" href="./index.html">Home</a>
+          </li>
+
+          <!-- construction -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./HTML/construction.html" id="navConstruction" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">construction</a>
+            <ul class="dropdown-menu" aria-labelledby="navConstruction">
+              <li><a class="dropdown-item" href="./HTML/construction_new_building.html">New Building</a></li>
+              <li><a class="dropdown-item" href="./HTML/construction_materials.html">Materials</a></li>
+              <li><a class="dropdown-item" href="./HTML/construction_labours.html">Labors</a></li>
+              <li><a class="dropdown-item" href="./HTML/construction_renovation.html">Renovation</a></li>
+            </ul>
+          </li>
+
+          <!-- Ac Service -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./HTML/ac_service.html" id="navAC" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">Ac Service</a>
+            <ul class="dropdown-menu" aria-labelledby="navAC">
+              <li><a class="dropdown-item" href="./HTML/ac_installation.html">Installation</a></li>
+              <li><a class="dropdown-item" href="./HTML/ac_gas_filling.html">Gas Filling</a></li>
+              <li><a class="dropdown-item" href="./HTML/ac_repair.html">Repair</a></li>
+              <li><a class="dropdown-item" href="./HTML/ac_cleaning.html">Cleaning</a></li>
+            </ul>
+          </li>
+
+          <!-- Cab Service -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./HTML/cab_service.html" id="navCab" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">Cab Service</a>
+            <ul class="dropdown-menu" aria-labelledby="navCab">
+              <li><a class="dropdown-item" href="./HTML/cab_local_trips.html">Local Trips</a></li>
+              <li><a class="dropdown-item" href="./HTML/cab_airport_drop.html">Airport Drop</a></li>
+              <li><a class="dropdown-item" href="./HTML/cab_outstation_travel.html">OutStation Travel</a></li>
+            </ul>
+          </li>
+
+          <!-- Electrical Works -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./HTML/electrical_works.html" id="navElectrical" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">Electrical Works</a>
+            <ul class="dropdown-menu" aria-labelledby="navElectrical">
+              <li><a class="dropdown-item" href="./HTML/electrical_wiring.html">Wiring</a></li>
+              <li><a class="dropdown-item" href="./HTML/electrical_repair.html">Repair</a></li>
+            </ul>
+          </li>
+
+          <!-- Sand Supply -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./HTML/sand_supply.html" id="navSand" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">Sand Supply</a>
+            <ul class="dropdown-menu" aria-labelledby="navSand">
+              <li><a class="dropdown-item" href="./HTML/sand_m.html">M Sand</a></li>
+              <li><a class="dropdown-item" href="./HTML/sand_normal.html">Normal Sand</a></li>
+            </ul>
+          </li>
+
+          <!-- (Optional) Admin link to dashboard -->
+          <li class="nav-item">
+            <a class="nav-link" href="./HTML/bookings_dashboard.html">Dashboard</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Spacing for fixed navbar -->
+  <div style="height:70px"></div>
+
+  <!-- Banner / Carousel -->
+  <div class="container container-narrow">
+    <div id="heroCarousel" class="carousel slide shadow-hero rounded-14">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner banner_image">
+        <div class="carousel-item active">
+          <img src="./Images/construction.jpg" class="d-block w-100" alt="PMSS services banner - construction">
+        </div>
+        <div class="carousel-item">
+          <img src="./Images/AC.jpg" class="d-block w-100" alt="PMSS services banner - AC">
+        </div>
+        <div class="carousel-item">
+          <img src="./Images/Sand.jpg" class="d-block w-100" alt="PMSS services banner - Sand">
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container container-narrow">
+      <div class="row align-items-center explain g-4">
+        <div class="col-md-6">
+          <h4 class="pb-2">Professional Multi-Service Solution</h4>
+          <p class="pb-2">AC Service<br>
+            Professional AC installation, repair, and maintenance services to keep your space cool and energy‑efficient. Our expert technicians ensure top‑quality cooling performance with quick and reliable solutions.</p>
+          <p class="pb-2">Cab Service<br>
+            Trusted cab services for city rides, airport transfers, and outstation travel. Clean cars, professional drivers, and punctual drop‑offs for a smooth and stress‑free experience.</p>
+          <p class="pb-2">Sand Supply<br>
+            High‑quality river sand and M‑sand delivered to your construction site on time. We provide clean, durable sand suitable for building, plastering, and civil works.</p>
+          <p class="pb-2">Electrical Works<br>
+            Certified electricians providing safe and professional electrical installation, wiring, repairs, and maintenance for homes and commercial spaces.</p>
+          <a class="btn btn-brand mt-2" href="#services">Explore Services</a>
+        </div>
+
+        <div class="col-md-6">
+          <div class="img-wrap rounded-14 overflow-hidden">
+            <img src="./Images/MainImage.png" class="img-fluid" alt="PMSS services collage">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Services -->
+  <section id="services" class="section pt-0">
+    <div class="container container-narrow">
+      <div class="row">
+        <div class="col-md-12 pb-3 painting_heading text-center">
+          <h4 class="section-title">Our Top Services</h4>
+          <p class="section-sub">Choose from our most popular service categories</p>
+        </div>
+      </div>
+
+      <div class="row g-4 text-center">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card Painting_Cards h-100 p-3">
+            <img src="./Our_Top_Services_Images/AC.png" class="card-img-top w-75 m-auto pt-2" alt="AC service icon">
+            <div class="card-body">
+              <h5 class="card-title">Ac Service</h5>
+              <a class="btn btn-brand btn-sm" href="./HTML/ac_service.html">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card Painting_Cards h-100 p-3">
+            <img src="./Our_Top_Services_Images/construction.png" class="card-img-top w-75 m-auto pt-2" alt="Construction icon">
+            <div class="card-body">
+              <h5 class="card-title">construction</h5>
+              <a class="btn btn-brand btn-sm" href="./HTML/construction.html">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card Painting_Cards h-100 p-3">
+            <img src="./Our_Top_Services_Images/Cab.png" class="card-img-top w-75 m-auto pt-2" alt="Cab icon">
+            <div class="card-body">
+              <h5 class="card-title">Cab Service</h5>
+              <a class="btn btn-brand btn-sm" href="./HTML/cab_service.html">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card Painting_Cards h-100 p-3">
+            <img src="./Our_Top_Services_Images/Sand.png" class="card-img-top w-75 m-auto pt-2" alt="Sand icon">
+            <div class="card-body">
+              <h5 class="card-title">Sand Supply</h5>
+              <a class="btn btn-brand btn-sm" href="./HTML/sand_supply.html">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Get in touch -->
+  <section class="section py-4 get_in_touch">
+    <div class="container container-narrow">
+      <div class="row g-4">
+
+        <div class="col-md-3">
+          <ul class="li_GIT">
+            <li class="li_GIT fw-semibold">GET IN TOUCH</li>
+            <li class="li_GIT">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58z"/></svg>
+              <a href="tel:+910000000000">+91 0000000000</a>
+            </li>
+            <li class="li_GIT">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope-at" viewBox="0 0 16 16"><path d="M2 2a2 2 0 0 0-2 2v8.01A2 2 0 0 0 2 14h5.5a.5.5 0 0 0 0-1H2a1 1 0 0 1-.966-.741l5.64-3.471L8 9.583l7-4.2V8.5a.5.5 0 0 0 1 0V4a2 2 0 0 0-2-2zm3.708 6.208L1 11.105V5.383zM1 4.217V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v.217l-7 4.2z"/></svg>
+              <a href="mailto:ProfessionalMulti-ServiceSolution@gmail.com">ProfessionalMulti-ServiceSolution@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-3">
+          <ul class="li_GIT">
+            <li class="li_GIT fw-semibold">QUICK LINKS</li>
+            <li class="li_GIT"><a href="./HTML/About_Us.html">About Us</a></li>
+            <li class="li_GIT"><a href="./HTML/ac_installation.html">Ac Service</a></li>
+            <li class="li_GIT"><a href="./HTML/cab_local_trips.html">Cab Service</a></li>
+            <li class="li_GIT"><a href="./HTML/construction.html">construction</a></li>
+            <li class="li_GIT"><a href="./HTML/electrical_works.html">Electrical Works</a></li>
+            <li class="li_GIT"><a href="./HTML/bookings_dashboard.html">Bookings Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-3">
+          <ul class="li_GIT">
+            <li class="li_GIT fw-semibold">TERMS</li>
+            <li class="li_GIT"><a href="#">Warranty Terms</a></li>
+            <li class="li_GIT"><a href="#">Privacy Policy</a></li>
+            <li class="li_GIT"><a href="#">Colour Consulting</a></li>
+            <li class="li_GIT"><a href="#">Large Project Terms</a></li>
+            <li class="li_GIT"><a href="#">Retail Project Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-3">
+          <ul class="li_GIT">
+            <li class="li_GIT fw-semibold">EXPLORE</li>
+            <li class="li_GIT"><a href="#">Bangalore Pricing</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="text-center pt-3 pb-4 m-0">Professional Multi-Service Solution © 2026 All rights reserved</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+</body>
+</html>

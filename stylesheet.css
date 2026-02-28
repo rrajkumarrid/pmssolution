@@ -1,0 +1,89 @@
+/* ===== Homain – Dark Cool Theme ===== */
+* { box-sizing: border-box; }
+:root{
+ --bg: #0b0f19; /* near-black, cool hue */
+ --bg-elev: #0f1629; /* elevated surfaces */
+ --card: #121a32cc; /* translucent card */
+ --text: #e8eef7; /* white-ish */
+ --muted: #a9b4c7; /* muted text */
+ --brand: #6ea8fe; /* soft blue */
+ --brand-2: #9d7dff; /* violet accent */
+ --ring: #2b4cff; /* focus ring */
+ --border: #1d2743;
+ --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+html, body{
+ padding:0; margin:0; font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+ background: radial-gradient(1200px 800px at 80% -10%, rgba(109,127,255,.15), transparent 60%),
+ radial-gradient(900px 900px at -10% 50%, rgba(87,255,197,.08), transparent 50%),
+ var(--bg);
+ color: var(--text);
+ line-height:1.6;
+}
+img{max-width:100%; height:auto;}
+/* --- Navbar --- */
+.navbar{
+ background: rgba(18,26,50,.65)!important; backdrop-filter: blur(10px);
+ border-bottom:1px solid var(--border) !important;
+}
+.navbar .navbar-brand, .navbar .nav-link{ color: var(--text) !important; }
+.navbar .nav-link:hover{ color: var(--brand) !important; }
+.navbar .dropdown-menu{ background: var(--bg-elev); border:1px solid var(--border); }
+.navbar .dropdown-item{ color: var(--text); }
+.navbar .dropdown-item:hover{ background: #131b33; color: var(--brand); }
+/* --- Banner / Carousel --- */
+.banner_image{ height: 420px; }
+.carousel .carousel-item img{ object-fit: cover; height: 420px; border-radius: 14px; }
+.carousel-indicators [data-bs-target]{ width:10px; height:5px; border-radius:10%; background:var(--muted); }
+.carousel-indicators .active{ background: var(--brand); }
+/* --- Section spacing --- */
+.section{ padding: 64px 0; }
+.section .section-title{ font-size: clamp(28px, 3vw, 40px); font-weight:700; letter-spacing:.2px; }
+.section .section-sub{ color: var(--muted); }
+/* --- Explain block --- */
+.explain h4{ color: var(--text); font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; }
+.explain p{ color: var(--muted); }
+.explain .img-wrap{ border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow: var(--shadow); }
+/* --- Cards (glassmorphism) --- */
+.Painting_Cards{
+ border-radius: 16px;
+ background: linear-gradient(180deg, rgba(20,29,56,.75), rgba(14,20,41,.75));
+ border: 1px solid var(--border);
+ box-shadow: var(--shadow);
+ transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+ color: var(--text);
+}
+.Painting_Cards .card-title{ color: var(--text); font-weight:600; }
+.Painting_Cards .card-text{ color: var(--muted); }
+.Painting_Cards:hover{
+ transform: translateY(-6px);
+ border-color: #2a3f7a;
+ box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+/* --- Buttons --- */
+.btn-brand{ background: linear-gradient(90deg, var(--brand), var(--brand-2)); color:#0b0f19; border: none; font-weight:600; }
+.btn-brand:hover{ filter: brightness(1.1); color:#0b0f19; }
+/* --- Get in touch (footer top) --- */
+.get_in_touch{ background: linear-gradient(180deg, #0e1530, #0b1024); border-top:1px solid var(--border); }
+.get_in_touch h6, .get_in_touch .li_GIT{ color: var(--text); }
+.li_GIT{ list-style:none; padding:6px 0; }
+.li_GIT a{ color: var(--muted); text-decoration:none; }
+.li_GIT a:hover{ color: var(--brand); }
+/* --- Footer --- */
+footer{ border-top:1px solid var(--border); color: var(--muted); background:#0a0e1a; }
+/* --- Utilities --- */
+.container-narrow{ max-width: 1120px; }
+.shadow-hero{ box-shadow: 0 25px 80px rgba(0,0,0,.55); }
+.centered{ display:flex; align-items:center; justify-content:center; }
+.rounded-14{ border-radius:14px; }
+/* --- Fix legacy class names from original --- */
+.painting_heading h4{ color: var(--text); }
+.get_in_touch a{ color: var(--muted); }
+.get_in_touch h6{ color: var(--text); }
+/* --- Remove old bright colors that clash with dark theme --- */
+.painting_heading h4,
+.explain h4{ color: var(--text) !important; }
+/* --- Responsive tweaks --- */
+@media (min-width: 992px){
+ .banner_image, .carousel .carousel-item img{ height: 520px; }
+}
